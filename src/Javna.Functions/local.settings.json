@@ -1,0 +1,19 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated",
+    "ServiceBusConnection": "Endpoint=sb://localhost;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=SAS_KEY_VALUE;UseDevelopmentEmulator=true;",
+    "ServiceBusConnectionString": "Endpoint=sb://localhost;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=SAS_KEY_VALUE;UseDevelopmentEmulator=true;",
+    "ConnectionStrings:SqlServer": "Server=localhost,1433;Database=JavnaDb;User Id=sa;Password=Javna_Str0ng!Pass;TrustServerCertificate=True;Encrypt=False",
+    "BlobStorage:ConnectionString": "UseDevelopmentStorage=true",
+    "BlobStorage:ContainerName": "message-media",
+    "ServiceBus:ConnectionString": "Endpoint=sb://localhost;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=SAS_KEY_VALUE;UseDevelopmentEmulator=true;",
+    "ServiceBus:QueueName": "outbound-messages",
+    "Cosmos:ConnectionString": "AccountEndpoint=https://localhost:8081/;AccountKey=C2y6yDjf5/R+ob0N8A7Cgv30VRDJIWEHLM+4QDU5DE2nQ9nDuVTqobD4b8mGGyPMbIZnqyMsEcaGQy67XIw/Jw==",
+    "Cosmos:DatabaseName": "javna",
+    "Cosmos:ContainerName": "delivery-logs",
+    "Cosmos:UseEmulator": "true",
+    "TelecomGateway:FailureRate": "0.05"
+  }
+}
