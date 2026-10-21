@@ -43,6 +43,14 @@ public sealed class ProcessOutboundMessageFunction(ISender sender, ILogger<Proce
             return;
         }
 
+        // SIMULATION: Trigger DLQ for numbers containing "0000"
+        if (payload.RecipientNumber.Contains("0000"))
+        {
+            logger.LogWarning(">>> Simulating telecom failure for {Recipient}. Delivery attempt #{DeliveryCount} of 5",
+                payload.RecipientNumber, message.DeliveryCount);
+            throw new InvalidOperationException($"Carrier unreachable: aggregator timeout for {payload.RecipientNumber} (Attempt #{message.DeliveryCount})");
+        }
+
         var result = await sender.Send(new ProcessOutboundMessageCommand(payload, message.DeliveryCount), cancellationToken);
 
         if (result.IsFailure && result.Error.Type == ErrorType.NotFound)

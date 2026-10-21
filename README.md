@@ -48,7 +48,9 @@ The API automatically initializes the database schema, creates the Azurite media
 ```bash
 dotnet run --project src/Javna.Api
 ```
-The API is available at: `http://localhost:5080` (OpenAPI: `http://localhost:5080/openapi/v1.json`).
+- **Interactive Swagger UI**: `http://localhost:5080/swagger` (also redirects automatically from root `/`).
+- **OpenAPI Schema**: `http://localhost:5080/swagger/v1/swagger.json`
+- **Authentication in Swagger**: Click **Authorize** (top right) and enter the pre-seeded development API key: `dev-api-key-0001`.
 
 ### 3. Run the Background Functions Worker
 

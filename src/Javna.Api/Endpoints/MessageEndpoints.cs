@@ -1,6 +1,7 @@
 using Javna.Api.Infrastructure;
 using Javna.Application.Messages.Commands.SubmitMessage;
 using Javna.Application.Messages.Queries.GetDeliveryLogs;
+using Javna.Domain.Entities;
 using Javna.Domain.ValueObjects;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
@@ -18,15 +19,20 @@ public static class MessageEndpoints
 
         group.MapPost("/dispatch", DispatchAsync)
             .DisableAntiforgery() // API-key authenticated machine-to-machine endpoint.
-            .Accepts<IFormFile>("multipart/form-data")
             .Produces<DispatchAcceptedResponse>(StatusCodes.Status202Accepted)
             .ProducesValidationProblem()
             .ProducesProblem(StatusCodes.Status401Unauthorized)
             .ProducesProblem(StatusCodes.Status402PaymentRequired)
-            .WithName("DispatchMessage");
+            .WithName("DispatchMessage")
+            .WithSummary("Dispatch outbound message")
+            .WithDescription("Submits a message (SMS, WhatsApp, Viber) with optional media file upload stream to the message queue.");
 
         group.MapGet("/logs/{recipient}", GetLogsAsync)
-            .WithName("GetDeliveryLogs");
+            .Produces<IReadOnlyList<DeliveryReceiptLog>>(StatusCodes.Status200OK)
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .WithName("GetDeliveryLogs")
+            .WithSummary("Query delivery receipt logs")
+            .WithDescription("Retrieves Cosmos DB delivery receipts for a recipient phone number.");
 
         return app;
     }
